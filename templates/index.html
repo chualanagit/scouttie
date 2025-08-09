@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block body %}
+  <h1 style="font-size:24px;margin-bottom:8px;">Autonomous Rent Scout</h1>
+  <p class="muted" style="margin-bottom:18px;">
+    Uses GPT-5 Web Search to find live listings, stores them, and computes negotiation factors.
+  </p>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <h2 style="font-size:18px;margin-bottom:10px;">Search Preferences</h2>
+      <form hx-post="/discover-ui" hx-target="#table-wrap" hx-swap="outerHTML">
+        <div class="grid" style="grid-template-columns:1fr 1fr;">
+          <label>Location<br/><input name="location" placeholder="San Jose, CA" required style="width:100%;padding:8px;border:1px solid #ddd;border-radius:8px"/></label>
+          <label>Max Price<br/><input name="max_price" type="number" value="2500" min="500" required style="width:100%;padding:8px;border:1px solid #ddd;border-radius:8px"/></label>
+          <label>Min Beds<br/><input name="min_beds" type="number" value="2" min="0" style="width:100%;padding:8px;border:1px solid #ddd;border-radius:8px"/></label>
+          <label>Min Baths<br/><input name="min_baths" type="number" value="1" min="0" style="width:100%;padding:8px;border:1px solid #ddd;border-radius:8px"/></label>
+          <label>Move-in (YYYY-MM-DD)<br/><input name="move_in" placeholder="2025-09-01" style="width:100%;padding:8px;border:1px solid #ddd;border-radius:8px"/></label>
+          <label>Must-haves (comma separated)<br/><input name="must_haves" placeholder="parking,in-unit laundry" style="width:100%;padding:8px;border:1px solid #ddd;border-radius:8px"/></label>
+        </div>
+        <div style="margin-top:12px;">
+          <button class="btn" type="submit">Search & Save</button>
+          <span class="muted" style="margin-left:8px;">This calls GPT-5 Web Search and updates the DB.</span>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:18px;margin-bottom:10px;">What we store</h2>
+      <div class="muted" style="font-size:14px;">
+        <span class="pill">listings</span>
+        <span class="pill">negotiation_factors</span>
+        <p style="margin-top:8px">Includes: leverage score, anchor, reservation (floor), tone, concession curve.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="table-wrap">
+    <!-- Table loads here after your first search -->
+    <div class="card" id="table-wrap"><div class="muted">No results yet. Use “Search & Save”.</div></div>
+  </div>
+{% endblock %}

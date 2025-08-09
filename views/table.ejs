@@ -1,0 +1,54 @@
+<div class="card" id="table-wrap">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+    <h2 style="font-size:18px;">Discovered Listings (sorted by leverage)</h2>
+    <button class="btn" type="button"
+            hx-get="/" hx-target="body" hx-swap="innerHTML">Refresh</button>
+  </div>
+
+  <% if (!rows || rows.length === 0) { %>
+    <div class="muted">No results yet. Use “Search & Save”.</div>
+  <% } else { %>
+    <table>
+      <thead>
+        <tr>
+          <th>Address</th>
+          <th>Price</th>
+          <th>Beds</th>
+          <th>Baths</th>
+          <th>Leverage</th>
+          <th>Tone</th>
+          <th>Curve</th>
+          <th>Anchor</th>
+          <th>Floor</th>
+          <th>Source</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% rows.forEach(r => { %>
+          <tr>
+            <td>
+              <a href="<%= r.url %>" target="_blank" rel="noopener noreferrer">
+                <%= r.address || '—' %>
+                <br>
+                <span class="muted"><%= r.city %> <%= r.state %> <%= r.zip %></span>
+              </a>
+            </td>
+            <td>
+              <% if (typeof r.price === 'number' && !Number.isNaN(r.price) && r.price > 0) { %>
+                $<%= r.price.toLocaleString() %>
+              <% } else { %>-<% } %>
+            </td>
+            <td><%= (r.beds ?? '-') %></td>
+            <td><%= (r.baths ?? '-') %></td>
+            <td><%= ((r.leverage ?? 0)).toFixed(1) %></td>
+            <td><%= r.tone || '' %></td>
+            <td><%= r.curve || '' %></td>
+            <td>$<%= (r.anchor ?? 0).toLocaleString() %></td>
+            <td>$<%= (r.floor ?? 0).toLocaleString() %></td>
+            <td class="muted"><%= r.source || '' %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</div>

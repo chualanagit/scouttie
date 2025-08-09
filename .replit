@@ -1,0 +1,14 @@
+modules = ["nodejs-20", "python-3.11", "web"]
+run = "npm run start"
+
+[nix]
+channel = "stable-24_05"
+packages = ["libxcrypt"]
+
+[deployment]
+run = ["sh", "-c", "npm run start"]
+
+[[ports]]
+localPort = 3000
+externalPort = 80
+
